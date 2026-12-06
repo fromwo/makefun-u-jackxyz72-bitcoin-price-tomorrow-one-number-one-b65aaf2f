@@ -34,6 +34,9 @@ if (ENTRY.trim().length === 0) {
 if (/\r|\n/.test(ENTRY)) {
   throw new Error("entry must be a single line");
 }
+if (ENTRY !== ENTRY.trim()) {
+  throw new Error("entry must not have leading or trailing whitespace");
+}
 const priceMatches = ENTRY.match(/\$\d[\d,]*(?:\.\d+)?/g) ?? [];
 if (priceMatches.length !== 1) {
   throw new Error(
